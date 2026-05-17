@@ -12,7 +12,23 @@ send via Outlook (or copy/paste into LinkedIn).
 - **Microsoft Graph** for sending email from the user's real Outlook mailbox
 - **iron-session** for encrypted OAuth-token cookies
 
-## Setup
+## Quick start — dry run (no credentials needed)
+
+Try the full UI flow with mocked ZoomInfo data and mocked email sending:
+
+```bash
+npm install
+npm run dev:dry
+```
+
+Then open <http://localhost:3000>. You'll see a yellow "Dry-run mode" banner.
+Search for any company name (e.g. "north", "helix", "lumen") and click through
+the wizard. Pretend-sent emails are printed to the dev-server console.
+
+If you also set `ANTHROPIC_API_KEY` in your shell, drafts will use the real
+Claude model; otherwise you'll get a templated mock draft.
+
+## Setup — real credentials
 
 ```bash
 npm install

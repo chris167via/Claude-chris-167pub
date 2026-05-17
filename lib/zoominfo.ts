@@ -1,4 +1,10 @@
 import { createSign } from "node:crypto";
+import { isDryRun } from "./dry-run";
+import {
+  fixtureSearchCompanies,
+  fixtureSearchContacts,
+  fixtureEnrichCompany,
+} from "./fixtures";
 
 const BASE_URL = "https://api.zoominfo.com";
 
@@ -82,6 +88,7 @@ export type CompanyHit = {
 };
 
 export async function searchCompanies(query: string): Promise<CompanyHit[]> {
+  if (isDryRun()) return fixtureSearchCompanies(query);
   const data = await zi<{ data?: CompanyHit[] }>("/search/company", {
     companyName: query,
     rpp: 10,
@@ -112,6 +119,7 @@ export async function searchContacts(opts: {
   titles?: string[];
   managementLevels?: string[];
 }): Promise<ContactHit[]> {
+  if (isDryRun()) return fixtureSearchContacts(opts.companyId, opts.titles);
   const data = await zi<{ data?: ContactHit[] }>("/search/contact", {
     companyId: opts.companyId,
     jobTitle: (opts.titles ?? [
@@ -140,6 +148,7 @@ export type CompanyEnrichment = {
 };
 
 export async function enrichCompanyContext(companyId: number): Promise<CompanyEnrichment> {
+  if (isDryRun()) return fixtureEnrichCompany(companyId);
   const [company, news, scoops] = await Promise.allSettled([
     zi<{ data?: Array<{ result?: any }> }>("/enrich/company", {
       matchCompanyInput: [{ companyId }],

@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "dev:dry": "node scripts/dev-dry.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "next lint",

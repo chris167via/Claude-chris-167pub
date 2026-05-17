@@ -4,7 +4,11 @@ import { useEffect, useState } from "react";
 import type { CompanyHit, ContactHit } from "@/lib/zoominfo";
 import type { OutreachKind } from "@/lib/claude";
 
-type MsStatus = { connected: boolean; account?: { name?: string; email?: string } | null };
+type MsStatus = {
+  connected: boolean;
+  dryRun?: boolean;
+  account?: { name?: string; email?: string } | null;
+};
 
 const KIND_LABEL: Record<OutreachKind, string> = {
   email: "Personalized email",
@@ -184,9 +188,11 @@ export default function Home() {
               <span className="muted">
                 Outlook: <strong>{ms.account?.email ?? "connected"}</strong>
               </span>
-              <button className="secondary" onClick={disconnectMs}>
-                Disconnect
-              </button>
+              {!ms.dryRun && (
+                <button className="secondary" onClick={disconnectMs}>
+                  Disconnect
+                </button>
+              )}
             </div>
           ) : (
             <a href="/api/auth/microsoft">
@@ -195,6 +201,13 @@ export default function Home() {
           )}
         </div>
       </div>
+
+      {ms.dryRun && (
+        <div className="banner" style={{ background: "#fef3c7", color: "#78350f", border: "1px solid #fde68a" }}>
+          <strong>Dry-run mode</strong> · ZoomInfo, Outlook send, and (if no <span className="kbd">ANTHROPIC_API_KEY</span>) Claude
+          are all mocked. Emails are printed to your dev-server console instead of being sent.
+        </div>
+      )}
 
       {banner && (
         <div className={`banner ${banner.kind}`} onClick={() => setBanner(null)}>
